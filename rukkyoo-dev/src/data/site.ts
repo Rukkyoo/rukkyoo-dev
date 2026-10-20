@@ -1,0 +1,226 @@
+
+export type Shot = { src: string; alt: string; caption: string };
+
+export type Project = {
+  slug: string;
+  tag: string;
+  title: string;
+  summary: string;
+  role: string;
+  stack: string[];
+  live: string;
+  code: string;
+  shots: [Shot, Shot, Shot];
+  context: string;
+  idea: string;
+  outcome: string;
+  description: string;
+};
+
+export type SocialLabel = 'GitHub' | 'LinkedIn' | 'X' | 'Instagram' | 'Medium';
+
+const socials: { label: SocialLabel; href: string }[] = [
+  { label: 'GitHub', href: 'https://github.com/Rukkyoo' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/michael-omonedo/' },
+  { label: 'X', href: 'https://x.com/rukkyoo' },
+  { label: 'Instagram', href: 'https://www.instagram.com/_ruky._/' },
+  { label: 'Medium', href: 'https://medium.com/@michaelomonedo001' },
+];
+
+export const site = {
+  name: 'Michael Omonedo',
+  handle: 'rukkyoo',
+  role: 'Frontend developer',
+  url: 'https://rukkyoo.dev',
+  description:
+    'Michael Omonedo is a frontend developer and former chemical engineer from Nigeria who builds React and Next.js interfaces. See his projects and get in touch.',
+  email: 'michaelomonedo001@gmail.com',
+  timeZone: 'Africa/Lagos',
+  socials,
+};
+
+export const hero = {
+  line: 'I\'m Michael, I build web interfaces. I trained as a chemical/process engineer, so I still draw the flow before I build anything.',
+  feed: 'Feed: an idea',
+  glass: 'Sight glass',
+  glassLine: 'Hello there.',
+};
+
+export const projects: Project[] = [
+  {
+    slug: 'sampleviz',
+    tag: 'V-101',
+    title: 'SampleViz',
+    summary: 'A visual map of which songs sampled, interpolated or parodied which, with an AI historian you can ask about any link.',
+    role: 'Design and build',
+    stack: ['React', 'xyflow', 'Framer Motion', 'Lightswind UI', 'Google AI SDK'],
+    live: 'https://sample-viz-psi.vercel.app/',
+    code: 'https://github.com/rukkyoo/SampleViz',
+    shots: [
+      { src: '/sv-1.webp', alt: 'SampleViz create screen: a Spotify link field for the original song and a legend for sample, interpolation and parody', caption: 'Start from the original song, then attach every track that borrowed from it.' },
+      { src: '/sv-2.webp', alt: 'A SampleViz card for Riot by Hugh Masekela with a Spotify player and a count of one sample', caption: 'Each original gets a card with a player and a count of how it was reused.' },
+      { src: '/sv-3.webp', alt: 'SampleViz constellation view linking Riot by Hugh Masekela to Riot! by Earl Sweatshirt, with a Music Historian chat beside the graph', caption: 'The connections graph, with the Music Historian chat answering questions about each link.' },
+    ],
+    context: 'Sampling history lives in liner notes, forum threads and memory. If you hear a familiar loop in a new song, there is no quick way to see where it came from or what else grew out of it.',
+    idea: 'Treat songs as nodes and borrowing as edges. A three-word legend (sample, interpolation, parody) keeps every link honest, and xyflow turns the list into a graph you can pan and click.',
+    outcome: 'Shipped as a public web app. I later added an AI chat to the connections graph so you can ask why two songs are linked, and wrote up how that system works.',
+    description: 'SampleViz maps songs that were sampled, interpolated or parodied as an interactive graph, with an AI chat for each link. Built by Michael Omonedo.',
+  },
+  {
+    slug: 'resume-tailor',
+    tag: 'V-102',
+    title: 'AI Resume Tailor',
+    summary: 'Paste a job description, drop in a resume, and get a match score with the missing keywords and what to change.',
+    role: 'Design and build',
+    stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK', 'Gemini', 'MongoDB', 'NextAuth'],
+    live: 'https://rezzyt.vercel.app/',
+    code: 'https://github.com/Rukkyoo/resume',
+    shots: [
+      { src: '/rt-1.webp', alt: 'AI Resume Tailor landing page with a resume upload area and a job description field beside the headline', caption: 'One form, shared by the landing page and the dashboard: upload, paste, tailor.' },
+      { src: '/rt-2.webp', alt: 'AI Resume Tailor sign-in card with a Continue with Google button', caption: 'Guests get a score snippet. Signing in with Google unlocks the full breakdown.' },
+      { src: '/rt-3.webp', alt: 'AI Resume Tailor dashboard listing three tailored resumes for frontend, full-stack and React roles', caption: 'The dashboard keeps every tailored resume, one row per target role.' },
+    ],
+    context: 'Tailoring a resume for every application is slow, and the keywords an applicant tracking system looks for are easy to miss when you edit by hand.',
+    idea: 'Parse the PDF in the browser with pdfjs, so the file never has to be uploaded raw, then send only the text and the job description to Gemini. Guests see a score snippet; signing in with Google unlocks the full breakdown and history.',
+    outcome: 'Live on Vercel. Database connections open lazily at runtime, so static builds never fail on a missing connection.',
+    description: 'AI Resume Tailor scores a resume against a job description, flags missing keywords and suggests edits. Next.js, Gemini and MongoDB, by Michael Omonedo.',
+  },
+  {
+    slug: 'luminary',
+    tag: 'V-103',
+    title: 'Luminary',
+    summary: 'A directory and news feed for women making impact across business, science, technology, politics and the arts.',
+    role: 'Frontend developer, team project',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Express', 'PostgreSQL'],
+    live: 'https://luminary-for-women.vercel.app/',
+    code: 'https://github.com/Tabi-Project/Luminary',
+    shots: [
+      { src: '/l-1.webp', alt: 'Luminary home page titled Celebrating our Women with an illustrated group of women', caption: 'The home page sets the tone: celebratory, but credible.' },
+      { src: '/l-2.webp', alt: 'Luminary nomination form beside a four-step verification workflow: submission, outreach and consent, verification, publication', caption: 'Every nomination runs through four steps before a profile goes live.' },
+      { src: '/l-3.webp', alt: 'Luminary news feed with field, region and time filters, story cards and a weekly roundup', caption: 'The news feed, filtered by field, region and time, with a weekly roundup.' },
+    ],
+    context: 'Built for an International Women\'s Day initiative by Tabî Project and TEE Foundation. Women leading work across Africa and beyond are under-recognised, and existing lists are hard to search or verify.',
+    idea: 'Make every profile verifiable: at least one evidence link, an editorial review, consent for third-party nominations and a "last verified" date. On the frontend that means accessible forms, 44 px touch targets and SEO-first pages.',
+    outcome: 'Live with a directory, nominations and a news feed. I moved the frontend to Next.js for version 2 and wrote about the migration.',
+    description: 'Luminary is a verified directory and news feed celebrating women making global impact. Michael Omonedo worked on the frontend and its Next.js migration.',
+  },
+  {
+    slug: 'audiophile',
+    tag: 'V-104',
+    title: 'Audiophile',
+    summary: 'An e-commerce store for high-end headphones, speakers and earphones, with a cart, checkout and order emails.',
+    role: 'Design and build',
+    stack: ['Next.js 16', 'TypeScript', 'Tailwind CSS', 'Convex', 'Nodemailer'],
+    live: 'https://audiophile-store-kyiz.vercel.app/',
+    code: 'https://github.com/Rukkyoo/audiophile-store',
+    shots: [
+      { src: '/ap-1.webp', alt: 'Audiophile home page with a hero for a pair of headphones', caption: 'Product-first pages for a fictional audio brand.' },
+      { src: '/ap-2.webp', alt: 'Audiophile product page for YX1 Earphones with price, quantity stepper and add to cart button', caption: 'Add to cart from any product. The cart persists in local storage across visits.' },
+      { src: '/ap-3.webp', alt: 'Audiophile checkout with billing and shipping fields and an order summary with totals', caption: 'Checkout validates as you type, totals the order, then saves it to Convex.' },
+    ],
+    context: 'A full storefront from a design brief: browse by category, add to cart, check out, and get a confirmation that the order actually exists somewhere.',
+    idea: 'Keep the cart in React context backed by local storage, and let Convex own orders with unique IDs. Confirmation emails go out through Nodemailer, and a failed email never blocks an order.',
+    outcome: 'Live on Vercel with working checkout, stored orders and a confirmation modal that clears the cart.',
+    description: 'Audiophile is a responsive e-commerce store for audio gear with cart, checkout and order emails, built with Next.js and Convex by Michael Omonedo.',
+  },
+];
+
+export const notes = {
+  heading: 'Process notes',
+  figureCaption: 'Fig. 1. Every interface, drawn as a flow sheet.',
+  figure: { in: 'Input (Raw Data)', unit: 'Process', out: 'Output(Something useful)' },
+  paragraphs: [
+    'I studied chemical engineering, and I am a member of the Nigerian Society of Engineers. That training is about following material through a system: what goes in, what changes it, what has to come out.',
+    'Interfaces work the same way. Data comes in, state changes it, and a person has to get something useful out the other end. I draw that flow first, then build it in React and Next.js.',
+  ],
+  spec: [
+    { k: 'Trained as', v: 'Chemical engineer, NSE member' },
+    { k: 'Builds with', v: 'React, Next.js, TypeScript, Tailwind CSS, Node.js, Express' },
+    { k: 'Also uses', v: 'MongoDB, Firebase, PostgreSQL, Git, Postman, Framer Motion' },
+    { k: 'Also studied', v: 'Cloud engineering, AltSchool Africa' },
+  ],
+};
+
+export type Role = { org: string; role: string; period: string; href?: string };
+export type FreelanceSite = { name: string; what: string; href: string; shot: string; alt: string };
+
+export const experience: { heading: string; intro: string; items: Role[]; freelance: FreelanceSite[] } = {
+  heading: 'Run log',
+  intro: 'Every run so far, most recent first.',
+  items: [
+    { org: 'Rise Academy (Risevest Technologies)', role: 'Frontend Developer Intern', period: 'Jan 2025 to present' },
+    { org: 'HNG Internship', role: 'Frontend Engineer Intern', period: 'Oct 2025 to Nov 2025' },
+    { org: 'Flexisaf Internship', role: 'Frontend Engineer Intern', period: 'May 2025 to Aug 2025' },
+  ],
+  freelance: [
+    { name: 'Kenwiza', what: 'Site for a music producer', href: 'https://www.kenwiza.com/', shot: '/freelance-kenwiza.webp', alt: 'Kenwiza home page: The producer behind, with a portrait and stats for tracks, artists and streams' },
+    { name: 'Xiqlabs', what: 'Site for an independent music company', href: 'https://www.wearexiqlabs.com/', shot: '/freelance-xiqlabs.webp', alt: 'Xiqlabs home page with the headline Behind every great record' },
+  ],
+};
+
+export type ByProduct = { tag: string; title: string; text: string; media?: { src: string; alt: string; pixel?: boolean }; fmCard?: boolean };
+
+export const fmCard = {
+  name: 'Michael Omonedo',
+  position: 'Frontend Developer, Nigeria',
+  status: 'Available for transfer',
+  groups: [
+    {
+      title: 'Technical',
+      attributes: [
+        { name: 'React', rating: 16 },
+        { name: 'TypeScript', rating: 15 },
+        { name: 'Next.js', rating: 15 },
+        { name: 'Tailwind CSS', rating: 17 },
+        { name: 'Motion', rating: 14 },
+        { name: 'Node.js', rating: 12 },
+      ],
+    },
+    {
+      title: 'Mental',
+      attributes: [
+        { name: 'Attention to detail', rating: 17 },
+        { name: 'Curiosity', rating: 18 },
+        { name: 'Daydreaming', rating: 20 },
+      ],
+    },
+  ],
+};
+
+export const byproducts: { heading: string; intro: string; poster: { src: string; alt: string }; items: ByProduct[] } = {
+  heading: 'By-products',
+  intro: 'Things that came out of the process that nobody asked for.',
+  poster: { src: '/fun-facts.avif', alt: 'A blue poster that repeats the words Fun facts, with a light bulb floating above an open hand' },
+  items: [
+    { tag: 'B-01', title: 'Football Manager veteran', text: 'I lost most of my undergrad evenings to Football Manager. I still read a spreadsheet like a scouting report, so here is mine. Ratings out of 20, entirely self-assessed so you know it’s true, haha.', fmCard: true },
+    { tag: 'B-02', title: 'One Time Digital Artist', text: 'The icon next to my name is computer art I made on my first laptop back in 2022.', media: { src: '/art.png', alt: 'Michael\'s 2022 pixel art: blue, grey and lime shapes with a pink ring', pixel: true } },
+    { tag: 'B-03', title: 'Rewatches The Office', text: 'My favourite sitcom. I go back to it every so often and it still works.', media: { src: '/the-office.webp', alt: 'Michael Scott from The Office shouting I love it' } },
+    { tag: 'B-04', title: 'Daydreamer', text: 'Some of my best ideas show up when I am meant to be doing something else.' },
+  ],
+};
+
+export type Report = { title: string; kind: string; href: string; cover?: string };
+
+export const reports: { heading: string; intro: string; items: Report[] } = {
+  heading: 'Lab reports',
+  intro: 'I write up how I built things, mostly on Medium.',
+  items: [
+    { title: 'Building SampleViz: adding an AI chat system to the connections graph', kind: 'Build notes', href: 'https://medium.com/@michaelomonedo001/sampleviz-ai-chat-system-ecb6b43f7458', cover: '/sv-2.webp' },
+    { title: 'Luminary V2: migrating to the Next.js framework', kind: 'Migration', href: 'https://medium.com/@michaelomonedo001/luminary-v2-migrating-to-the-nextjs-framework-41589c497482', cover: '/luminary-logo.webp' },
+    { title: 'A case study on Sonnet', kind: 'Case study', href: 'https://medium.com/@michaelomonedo001/a-case-study-on-sonnet-2f7f1a4d92c7', cover: '/sonnet.webp' },
+    { title: 'Deploying a static webpage on EC2 instances with automation', kind: 'Cloud, AltSchool', href: 'https://medium.com/@michaelomonedo001/deploying-a-static-webpage-on-ec2-instances-with-automation-my-2nd-semester-cloud-project-with-9c72fbb34b53', cover: '/cloud-altsch.webp' },
+  ],
+};
+
+export const outlet = {
+  heading: 'Say hello there, like General Kenobi.',
+  line: 'A role, a project, or a question about any of the above. It lands in my inbox.',
+  formHeading: 'Send a message',
+  sent: 'Message sent. I will reply to',
+};
+
+export const notFound = {
+  title: 'Dead leg',
+  line: 'This line was capped off. Nothing flows here.',
+  back: 'Back to the main line',
+};
