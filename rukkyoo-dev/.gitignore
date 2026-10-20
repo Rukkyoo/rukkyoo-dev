@@ -22,3 +22,15 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local secrets (Resend key etc.)
+.env
+.env.*
+!.env.example
+
+ANTISLOP.md
+CLAUDE-FE.md
+DESIGN.md
+
+# QA screenshots and reports
+.shots/
