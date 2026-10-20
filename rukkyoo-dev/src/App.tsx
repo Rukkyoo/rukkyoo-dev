@@ -1,87 +1,52 @@
-import { useEffect, useRef, useState } from 'react'
-import Lenis from 'lenis'
-import { SmoothCursor } from "@/components/lightswind/smooth-cursor"
-import Header from './landing/components/header'
-import Articles from './landing/sections/articles'
-import Experiences from './landing/sections/experiencs'
-import FunFacts from './landing/sections/funfacts'
-import Hero from './landing/sections/hero'
-import Projects from './landing/sections/projects'
-import Skills from './landing/sections/skills'
-/* import Header from './landing/components/header' */
-import './App.css'
+import { useEffect, useState } from 'react';
+import { Route, Routes, useLocation } from 'react-router';
+import { Footer } from './components/Footer';
+import { Header } from './components/Header';
+import { pageMeta } from './data/seo';
+import { EngineBridge } from './engine/react';
+import { setupMotion } from './motion/setup';
+import Home from './pages/Home';
+import NotFound from './pages/NotFound';
+import Work from './pages/Work';
 
-function App() {
-  const slideStackRef = useRef<HTMLElement>(null)
-  const [activeSection, setActiveSection] = useState('hero')
+export default function App() {
+  const { pathname } = useLocation();
+  const [withLoader] = useState(pathname === '/');
 
   useEffect(() => {
-    const lenis = new Lenis({
-      autoRaf: false,
-      anchors: true,
-      smoothWheel: true,
-    })
-    const updateActiveSection = ({ scroll }: { scroll: number }) => {
-      const sectionIndex = Math.min(
-        5,
-        Math.floor((scroll + window.innerHeight * 0.05) / window.innerHeight),
-      )
-      const sectionIds = ['hero', 'skills', 'projects', 'articles', 'fun-facts', 'experience']
-      setActiveSection(sectionIds[sectionIndex])
-    }
-
-    lenis.on('scroll', updateActiveSection)
-    updateActiveSection({ scroll: window.scrollY })
-    let animationFrame = 0
-
-    const raf = (time: number) => {
-      lenis.raf(time)
-      animationFrame = requestAnimationFrame(raf)
-    }
-
-    animationFrame = requestAnimationFrame(raf)
-
-    return () => {
-      cancelAnimationFrame(animationFrame)
-      lenis.off('scroll', updateActiveSection)
-      lenis.destroy()
-    }
-  }, [])
-
-  useEffect(() => {
-    const stack = slideStackRef.current
-    if (!stack) return
-
-    const slides = Array.from(stack.querySelectorAll<HTMLElement>('[data-slide]'))
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          entry.target.classList.toggle('is-active', entry.isIntersecting)
-        })
-      },
-      { threshold: 0.95 },
-    )
-
-    slides.forEach((slide) => observer.observe(slide))
-    return () => observer.disconnect()
-  }, [])
+    const m = pageMeta(pathname);
+    document.title = m.title;
+    document.querySelector('meta[name="description"]')?.setAttribute('content', m.description);
+  }, [pathname]);
 
   return (
-    <main ref={slideStackRef} className="slide-stack">
-      <SmoothCursor
-        rotateOnMove={true}
-        scaleOnClick={true}
-        glowEffect={true}
-      />
-      <Header activeSection={activeSection} />
-      <section className="slide" data-slide id="hero"><Hero /></section>
-      <section className="slide" data-slide id="skills"><Skills /></section>
-      <section className="slide" data-slide id="projects"><Projects /></section>
-      <section className="slide" data-slide id="articles"><Articles /></section>
-      <section className="slide" data-slide id="fun-facts"><FunFacts /></section>
-      <section className="slide" data-slide id="experience"><Experiences /></section>
-    </main>
-  )
+    <>
+      <a className="skip-link" href="#main">Skip to content</a>
+      {withLoader && (
+      <div id="loader" role="status" aria-label="Loading">
+        <div className="loader__ground" />
+        <div className="loader__level" data-loader-level />
+        <div className="loader__inner">
+          <span className="loader__mask"><span className="loader__label" data-loader-out>Priming the line</span></span>
+          <span className="loader__mask"><span className="loader__count" data-loader-out data-loader-count>000%</span></span>
+        </div>
+      </div>
+      )}
+      <div id="curtain" aria-hidden="true">
+        <div className="curtain__panel">
+          <span className="curtain__mask"><span className="curtain__label" data-curtain-label /></span>
+        </div>
+      </div>
+      <Header />
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/work/:slug" element={<Work />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </main>
+      <Footer />
+      <EngineBridge setup={setupMotion} />
+    </>
+  );
 }
-
-export default App
