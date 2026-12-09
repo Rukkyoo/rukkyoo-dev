@@ -46,7 +46,11 @@ export default function Work() {
           </dl>
           <p className="case__links">
             <a className="link" href={p.live} target="_blank" rel="noopener noreferrer">Visit the live site<span className="sr-only"> (opens in a new tab)</span></a>
-            <a className="link" href={p.code} target="_blank" rel="noopener noreferrer">Read the source<span className="sr-only"> (opens in a new tab)</span></a>
+            {p.code ? (
+              <a className="link" href={p.code} target="_blank" rel="noopener noreferrer">Read the source<span className="sr-only"> (opens in a new tab)</span></a>
+            ) : (
+              <span className="tag">Private, company project</span>
+            )}
           </p>
         </aside>
 

@@ -9,7 +9,7 @@ export type Project = {
   role: string;
   stack: string[];
   live: string;
-  code: string;
+  code?: string;
   shots: [Shot, Shot, Shot];
   context: string;
   idea: string;
@@ -48,8 +48,26 @@ export const hero = {
 
 export const projects: Project[] = [
   {
-    slug: 'sampleviz',
+    slug: 'rise-classroom',
     tag: 'V-101',
+    title: 'Rise Classroom',
+    summary: 'A learning platform where academies run cohorts, live classes, assignments and progress tracking, with separate spaces for students, instructors, mentors and admins.',
+    role: 'Frontend developer and product manager, team project',
+    stack: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'TanStack Query', 'LiveKit'],
+    live: 'https://riseclassroom.com',
+    shots: [
+      { src: '/rc-1.webp', alt: 'Rise Classroom landing page with the headline One platform. Every part of learning. and buttons to request access or explore the platform', caption: 'One platform for classes, materials, assignments and progress.' },
+      { src: '/rc-2.webp', alt: 'Rise Classroom student dashboard with a Continue Learning card for a Flexbox and Grid lesson, upcoming events and recently graded assignments', caption: 'Students pick up where they left off and see what is due next.' },
+      { src: '/rc-3.webp', alt: 'Rise Classroom admin dashboard with participant, track, engagement and at-risk counts, a program health ring, track health bars and an Attention Required list', caption: 'Admins see program health and what needs attention across every track.' },
+    ],
+    context: 'An academy runs cohorts, tracks, live classes and assignments, and every role sees the same students differently. Students need their next lesson, instructors need their reviews, and admins need the health of the whole program.',
+    idea: 'Build the shared parts once (calendar, search, profile, settings) and configure them per role: a read-only calendar for students, one search box scoped to each area. Engagement from live classes and assignments drives the rest. Students under 50% are flagged as at risk on the instructor, mentor and admin dashboards, and Leafy, a companion widget, tours new students through their pages.',
+    outcome: 'Live at riseclassroom.com. Alongside the product decisions, I built the platform admin area, the engagement features and attendance report, the shared calendar, Leafy\'s page tours, and the mentor and instructor profiles and settings.',
+    description: 'Rise Classroom is a learning platform for academies, with dashboards for students, instructors, mentors and admins. Michael Omonedo is its frontend developer and product manager.',
+  },
+  {
+    slug: 'sampleviz',
+    tag: 'V-102',
     title: 'SampleViz',
     summary: 'A visual map of which songs sampled, interpolated or parodied which, with an AI historian you can ask about any link.',
     role: 'Design and build',
@@ -68,7 +86,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'resume-tailor',
-    tag: 'V-102',
+    tag: 'V-103',
     title: 'AI Resume Tailor',
     summary: 'Paste a job description, drop in a resume, and get a match score with the missing keywords and what to change.',
     role: 'Design and build',
@@ -87,7 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'luminary',
-    tag: 'V-103',
+    tag: 'V-104',
     title: 'Luminary',
     summary: 'A directory and news feed for women making impact across business, science, technology, politics and the arts.',
     role: 'Frontend developer, team project',
@@ -106,7 +124,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'audiophile',
-    tag: 'V-104',
+    tag: 'V-105',
     title: 'Audiophile',
     summary: 'An e-commerce store for high-end headphones, speakers and earphones, with a cart, checkout and order emails.',
     role: 'Design and build',
