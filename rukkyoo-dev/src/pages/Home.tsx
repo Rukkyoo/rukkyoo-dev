@@ -79,7 +79,7 @@ function Work() {
       <header className="section-head">
         <span className="tag">Main process</span>
         <h2 id="work-title" className="display" data-split="lines">Work</h2>
-        <p className="section-head__intro">Four vessels on the line. Each took an idea in and shipped something people use.</p>
+        <p className="section-head__intro">Five vessels on the line. Each took an idea in and shipped something people use.</p>
       </header>
       <ul className="vessels">
         <li className="row row--full vessel-unit" data-node>
