@@ -31,7 +31,7 @@ export const site = {
   name: 'Michael Omonedo',
   handle: 'rukkyoo',
   role: 'Frontend developer',
-  url: 'https://rukkyoo.dev',
+  url: 'https://rukkyoo-dev.vercel.app',
   description:
     'Michael Omonedo is a frontend developer and former chemical engineer from Nigeria who builds React and Next.js interfaces. See his projects and get in touch.',
   email: 'michaelomonedo001@gmail.com',
@@ -167,7 +167,7 @@ export const experience: { heading: string; intro: string; items: Role[]; freela
   intro: 'Every run so far, most recent first.',
   items: [
     { org: 'Rise Academy (Risevest Technologies)', role: 'Frontend Developer Intern', period: 'Jan 2026 to Dec 2026' },
-    { org: 'HNG Internship', role: 'Frontend Engineer Intern', period: 'Sep 2025' },
+    { org: 'HNG Internship', role: 'Frontend Engineer Intern', period: 'Oct 2025 to Nov 2025' },
     { org: 'Flexisaf Internship', role: 'Frontend Engineer Intern', period: 'May 2025 to Aug 2025' },
   ],
   freelance: [
