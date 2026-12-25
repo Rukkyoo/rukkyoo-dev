@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router';
+import { cv } from '../data/site';
 import { startScroll, stopScroll } from '../engine';
 
 const links = [
@@ -62,6 +63,11 @@ export function Header() {
                 </a>
               </li>
             ))}
+            {cv && (
+              <li>
+                <a className="nav-link" href={cv} download aria-label="Download CV (PDF)"><NavLabel text="CV" /></a>
+              </li>
+            )}
           </ul>
         </nav>
         <button
@@ -90,6 +96,11 @@ export function Header() {
               <a href={l.href} onClick={() => { startScroll(); closeMenu(); }}>{l.label}</a>
             </li>
           ))}
+          {cv && (
+            <li style={{ '--i': links.length } as React.CSSProperties}>
+              <a href={cv} download aria-label="Download CV (PDF)" onClick={() => { startScroll(); closeMenu(); }}>CV</a>
+            </li>
+          )}
         </ul>
         <button className="menu__close" onClick={() => { closeMenu(); button.current?.focus(); }}>
           Close menu
