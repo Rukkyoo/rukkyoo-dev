@@ -27,6 +27,11 @@ const socials: { label: SocialLabel; href: string }[] = [
   { label: 'Medium', href: 'https://medium.com/@michaelomonedo001' },
 ];
 
+declare const __HAS_CV__: boolean;
+
+// To publish or update the CV, save it as public/michael-omonedo-cv.pdf and rebuild.
+export const cv = __HAS_CV__ ? '/michael-omonedo-cv.pdf' : null;
+
 export const site = {
   name: 'Michael Omonedo',
   handle: 'rukkyoo',
@@ -62,7 +67,7 @@ export const projects: Project[] = [
     ],
     context: 'An academy runs cohorts, tracks, live classes and assignments, and every role sees the same students differently. Students need their next lesson, instructors need their reviews, and admins need the health of the whole program.',
     idea: 'Build the shared parts once (calendar, search, profile, settings) and configure them per role: a read-only calendar for students, one search box scoped to each area. Engagement from live classes and assignments drives the rest. Students under 50% are flagged as at risk on the instructor, mentor and admin dashboards, and Leafy, a companion widget, tours new students through their pages.',
-    outcome: 'Live at riseclassroom.com. Alongside the product decisions, I built the platform admin area, the engagement features and attendance report, the shared calendar, Leafy\'s page tours, and the mentor and instructor profiles and settings.',
+    outcome: 'Live at riseclassroom.com. Alongside the product decisions, I built the platform admin area, the engagement features and attendance report, the shared calendar, Leafy\'s page tours, and the mentor and instructor profiles and settings. I also cut landing page JavaScript by 33% (1,022 → 681 KiB) and network requests by 23% by prefetching routes on hover instead of on load.',
     description: 'Rise Classroom is a learning platform for academies, with dashboards for students, instructors, mentors and admins. Michael Omonedo is its frontend developer and product manager.',
   },
   {
@@ -79,7 +84,7 @@ export const projects: Project[] = [
       { src: '/sv-2.webp', alt: 'SampleViz create screen with a Spotify link for Pastime Paradise by Stevie Wonder and the title, artist and year filled in', caption: 'Paste a Spotify link and the title, artist and year fill themselves in.' },
       { src: '/sv-3.webp', alt: 'SampleViz timeline running from Pastime Paradise in 1976 to Gangsta\'s Paradise in 1995 and Amish Paradise in 1996', caption: 'The timeline puts each song under its release year, so you can follow a sound from 1976 to its parody in 1996.' },
     ],
-    context: 'Sampling history lives in liner notes, forum threads and memory. If you hear a familiar loop in a new song, there is no quick way to see where it came from or what else grew out of it.',
+    context: 'I love burrowing into rabbit holes of samples, interpolations and parodies, and it is so satisfying to spot one without help. Footsteps in the Dark by The Isley Brothers, for example, was sampled in Ice Cube\'s It Was a Good Day, J Dilla\'s Won\'t Do and Thundercat\'s Them Changes. I simply wanted to see connections like that drawn out.',
     idea: 'Treat songs as nodes and borrowing as edges. A three-word legend (sample, interpolation, parody) keeps every link honest, and xyflow turns the list into a graph you can pan and click. Any song can have songs built on it, so a graph grows into a family tree.',
     outcome: 'Shipped as a public web app. Anyone can build a graph, and logging in with Google saves it. I later added an AI chat that explains why two songs are linked, and wrote up how it works. Since then it has gained a timeline by release year and public links for sharing a graph.',
     description: 'SampleViz maps songs that were sampled, interpolated or parodied as family trees and timelines, with an AI historian to ask about each link. Built by Michael Omonedo.',
@@ -87,21 +92,21 @@ export const projects: Project[] = [
   {
     slug: 'resume-tailor',
     tag: 'V-103',
-    title: 'AI Resume Tailor',
-    summary: 'Paste a job description, drop in a resume, and get a match score with the missing keywords and what to change.',
+    title: 'AI Résumé Tailor',
+    summary: 'Paste a job description, drop in a résumé, and get a match score with the missing keywords and what to change.',
     role: 'Design and build',
     stack: ['Next.js 16', 'TypeScript', 'Vercel AI SDK', 'Gemini', 'MongoDB', 'NextAuth'],
     live: 'https://rezzyt.vercel.app/',
     code: 'https://github.com/Rukkyoo/resume',
     shots: [
-      { src: '/rt-1.webp', alt: 'AI Resume Tailor landing page with a resume upload area and a job description field beside the headline', caption: 'One form, shared by the landing page and the dashboard: upload, paste, tailor.' },
-      { src: '/rt-2.webp', alt: 'AI Resume Tailor sign-in card with a Continue with Google button', caption: 'Guests get a score snippet. Signing in with Google unlocks the full breakdown.' },
-      { src: '/rt-3.webp', alt: 'AI Resume Tailor dashboard listing three tailored resumes for frontend, full-stack and React roles', caption: 'The dashboard keeps every tailored resume, one row per target role.' },
+      { src: '/rt-1.webp', alt: 'AI Résumé Tailor landing page with a résumé upload area and a job description field beside the headline', caption: 'One form, shared by the landing page and the dashboard: upload, paste, tailor.' },
+      { src: '/rt-2.webp', alt: 'AI Résumé Tailor sign-in card with a Continue with Google button', caption: 'Guests get a score snippet. Signing in with Google unlocks the full breakdown.' },
+      { src: '/rt-3.webp', alt: 'AI Résumé Tailor dashboard listing three tailored résumés for frontend, full-stack and React roles', caption: 'The dashboard keeps every tailored résumé, one row per target role.' },
     ],
-    context: 'Tailoring a resume for every application is slow, and the keywords an applicant tracking system looks for are easy to miss when you edit by hand.',
+    context: 'Tailoring a résumé for every application is slow, and the keywords an applicant tracking system looks for are easy to miss when you edit by hand.',
     idea: 'Parse the PDF in the browser with pdfjs, so the file never has to be uploaded raw, then send only the text and the job description to Gemini. Guests see a score snippet; signing in with Google unlocks the full breakdown and history.',
     outcome: 'Live on Vercel. Database connections open lazily at runtime, so static builds never fail on a missing connection.',
-    description: 'AI Resume Tailor scores a resume against a job description, flags missing keywords and suggests edits. Next.js, Gemini and MongoDB, by Michael Omonedo.',
+    description: 'AI Résumé Tailor scores a résumé against a job description, flags missing keywords and suggests edits. Next.js, Gemini and MongoDB, by Michael Omonedo.',
   },
   {
     slug: 'luminary',
