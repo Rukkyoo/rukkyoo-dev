@@ -38,7 +38,7 @@ export const site = {
   role: 'Frontend developer',
   url: 'https://rukkyoo-dev.vercel.app',
   description:
-    'Michael Omonedo is a frontend developer and former chemical engineer from Nigeria who builds React and Next.js interfaces. See his projects and get in touch.',
+    'Michael Omonedo is a frontend developer and chemical engineer from Nigeria who builds React and Next.js interfaces. See his projects and get in touch.',
   email: 'michaelomonedo001@gmail.com',
   timeZone: 'Africa/Lagos',
   socials,
