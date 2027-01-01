@@ -8,7 +8,7 @@ export function pageMeta(path: string): PageMeta {
   const clean = path.replace(/\/+$/, '') || '/';
   if (clean === '/') {
     return {
-      title: `${site.name}, frontend developer and former chemical engineer`,
+      title: `${site.name}, frontend developer and chemical engineer`,
       description: site.description,
       path: '/',
       status: 200,
